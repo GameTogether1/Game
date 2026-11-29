@@ -374,12 +374,18 @@ function openOrderInputModal() {
         }
         submitBtn.disabled = true;
         submitBtn.textContent = '验证中...';
+        const withTimeout = (promise, ms = 15000) => Promise.race([
+            promise,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('请求超时，请检查网络后重试')), ms))
+        ]);
         try {
-            const { data: existing, error: checkError } = await supabaseClient
-                .from('GameTogether')
-                .select('id, order_id')
-                .eq('order_id', orderNo)
-                .maybeSingle();
+            const { data: existing, error: checkError } = await withTimeout(
+                supabaseClient
+                    .from('GameTogether')
+                    .select('id, order_id')
+                    .eq('order_id', orderNo)
+                    .maybeSingle()
+            );
             if (checkError) throw checkError;
             if (existing) {
                 window.showToast('该订单号已被使用', 'error');
@@ -388,10 +394,12 @@ function openOrderInputModal() {
                 submitBtn.textContent = '提交';
                 return;
             }
-            const { error } = await supabaseClient
-                .from('GameTogether')
-                .update({ is_member: true, order_id: orderNo })
-                .eq('id', currentUser.id);
+            const { error } = await withTimeout(
+                supabaseClient
+                    .from('GameTogether')
+                    .update({ is_member: true, order_id: orderNo })
+                    .eq('id', currentUser.id)
+            );
             if (error) throw error;
             currentUserProfile = { ...currentUserProfile, is_member: true, order_id: orderNo };
             window.showToast('会员开通成功！五大站点已全线解锁', 'success');
@@ -594,15 +602,17 @@ document.addEventListener('DOMContentLoaded', () => {
     switchToLogin();
     checkAuthStatus();
     if (supabaseClient) {
-        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        supabaseClient.auth.onAuthStateChange((event, session) => {
             if (event === 'PASSWORD_RECOVERY') {
-                if (session?.user) {
-                    currentUser = session.user;
-                    await fetchUserProfile();
-                    updateUIForLoggedInUser();
-                }
-                openChangePasswordModal();
-                window.showToast('验证通过，请设置您的新密码', 'info');
+                setTimeout(async () => {
+                    if (session?.user) {
+                        currentUser = session.user;
+                        await fetchUserProfile();
+                        updateUIForLoggedInUser();
+                    }
+                    openChangePasswordModal();
+                    window.showToast('验证通过，请设置您的新密码', 'info');
+                }, 0);
             }
         });
     }
