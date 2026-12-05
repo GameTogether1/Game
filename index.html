@@ -362,9 +362,9 @@
                     </div>
                 </a>
 
-                <!-- 5. 游戏 MOD 库（暂弹窗提示正在搭建中） -->
-                <a href="javascript:void(0)" data-mod-coming-soon="true"
-                   class="portal-card glow-emerald h-[400px] md:h-[420px] block group cursor-pointer">
+                <!-- 5. 游戏 MOD 库 -->
+                <a href="https://gametogether1.github.io/mymod/" target="_blank" rel="noopener noreferrer"
+                   class="portal-card glow-emerald h-[400px] md:h-[420px] block group">
                     <img src="https://pic1.imgdb.cn/i/0352x7fzDCJ7SofatCvNwt.png" alt="游戏MOD库" class="card-bg absolute inset-0 w-full h-full object-cover object-[center_15%]">
                     <div class="card-scrim absolute inset-0"></div>
                     <div class="relative h-full p-6 flex flex-col justify-between">
@@ -433,8 +433,8 @@
                                     <i class="fa fa-download"></i>
                                     <span>立即下载一块游戏盒子(v2.0.2)</span>
                                 </a>
-                                <a href="javascript:void(0)" data-mod-coming-soon="true"
-                                   class="px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-medium text-gray-200 flex items-center gap-2 transition cursor-pointer">
+                                <a href="https://gametogether1.github.io/mymod/" target="_blank" rel="noopener noreferrer"
+                                   class="px-5 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-sm font-medium text-gray-200 flex items-center gap-2 transition">
                                     <i class="fa fa-puzzle-piece text-emerald-400"></i>
                                     <span>在线预览 MOD 库</span>
                                 </a>
@@ -522,22 +522,6 @@
             © 2026 GameTogether · 一块游戏。本站资源仅供学习交流与试玩体验，请支持正版游戏。
         </div>
     </footer>
-
-    <!-- MOD 正在搭建中提示弹窗 -->
-    <div id="coming-soon-modal" class="fixed inset-0 z-[70] hidden">
-        <div id="coming-soon-backdrop" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-        <div class="relative h-full flex items-center justify-center p-4 pointer-events-none">
-            <div class="glass-effect rounded-2xl w-full max-w-sm p-6 text-center pointer-events-auto relative border border-white/15 shadow-2xl">
-                <button id="close-coming-soon" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa fa-times text-lg"></i></button>
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/25">
-                    <i class="fa fa-wrench text-2xl text-white"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-2">正在搭建中</h3>
-                <p class="text-sm text-gray-300 leading-relaxed mb-6">游戏 MOD 库正在紧锣密鼓搭建与完善中，敬请期待！</p>
-                <button id="ok-coming-soon" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:opacity-95 text-slate-950 font-bold text-sm transition">我知道了</button>
-            </div>
-        </div>
-    </div>
 
     <!-- 登录/注册弹窗（保留与 auth.js 完全兼容的 DOM ID，修复原重复 #form-toggle-text 问题） -->
     <div id="auth-modal" class="fixed inset-0 z-[60] hidden">
@@ -653,18 +637,6 @@
             document.getElementById('copy-footer-wechat')?.addEventListener('click', () => {
                 navigator.clipboard?.writeText('GameTogether1');
                 if (typeof window.showToast === 'function') window.showToast('已复制管理员微信：GameTogether1', 'success');
-            });
-
-            // MOD 页面正在搭建中提示弹窗
-            const csModal = document.getElementById('coming-soon-modal');
-            const openCs = (e) => { e?.preventDefault(); csModal?.classList.remove('hidden'); };
-            const closeCs = () => csModal?.classList.add('hidden');
-            document.querySelectorAll('[data-mod-coming-soon]').forEach((el) => el.addEventListener('click', openCs));
-            document.getElementById('close-coming-soon')?.addEventListener('click', closeCs);
-            document.getElementById('ok-coming-soon')?.addEventListener('click', closeCs);
-            document.getElementById('coming-soon-backdrop')?.addEventListener('click', closeCs);
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && csModal && !csModal.classList.contains('hidden')) closeCs();
             });
         })();
     </script>
